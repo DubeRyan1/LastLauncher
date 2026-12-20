@@ -14,11 +14,15 @@ class ConfigBackupTest {
         val raw = mapOf(
             Prefs.KEY_HAPTICS to true,
             Prefs.KEY_ACCENT to "cyan",
+            Prefs.KEY_ICON_PACK to "com.example.icons",
             Prefs.KEY_SSID_SALT to "device-local-secret", // not portable
             Prefs.KEY_LAST_LAUNCHED_TS to 123456789L, // transient
         )
         val payload = ConfigBackup.buildPayload(raw, emptyList(), "1.19.0", now = 42L)
-        assertEquals(setOf(Prefs.KEY_HAPTICS, Prefs.KEY_ACCENT), payload.prefs.keys)
+        assertEquals(
+            setOf(Prefs.KEY_HAPTICS, Prefs.KEY_ACCENT, Prefs.KEY_ICON_PACK),
+            payload.prefs.keys,
+        )
         assertEquals(ConfigBackup.SCHEMA, payload.schema)
         assertEquals("1.19.0", payload.appVersion)
         assertEquals(42L, payload.exportedAt)

@@ -814,8 +814,68 @@ class SettingsActivity : AppCompatActivity(),
     }
 
     class AppearanceFragment : BaseFragment() {
+        private val executor = Executors.newSingleThreadExecutor()
+
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.prefs_appearance, rootKey)
+            findPreference<Preference>(Prefs.KEY_ICON_PACK)?.setOnPreferenceClickListener {
+                pickIconPack()
+                true
+            }
+        }
+
+        override fun onResume() {
+            super.onResume()
+            refreshIconPackSummary()
+        }
+
+        override fun onDestroy() {
+            executor.shutdown()
+            super.onDestroy()
+        }
+
+        private fun refreshIconPackSummary() {
+            val pref = findPreference<Preference>(Prefs.KEY_ICON_PACK) ?: return
+            val pkg = prefs.iconPackPackage
+            if (pkg.isEmpty()) {
+                pref.summary = getString(R.string.pref_icon_pack_none)
+                return
+            }
+            val appContext = requireContext().applicationContext
+            executor.execute {
+                val label = fr.arichard.lastlauncher.apps.IconPacks.labelOf(appContext, pkg)
+                activity?.runOnUiThread {
+                    if (!isAdded) return@runOnUiThread
+                    pref.summary = label ?: getString(R.string.pref_icon_pack_missing)
+                }
+            }
+        }
+
+        private fun pickIconPack() {
+            val appContext = requireContext().applicationContext
+            executor.execute {
+                val packs = fr.arichard.lastlauncher.apps.IconPacks.installed(appContext)
+                activity?.runOnUiThread {
+                    if (!isAdded) return@runOnUiThread
+                    if (packs.isEmpty()) {
+                        Toast.makeText(
+                            requireContext(), R.string.pref_icon_pack_empty, Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                    val items = listOf(
+                        AppPickerDialog.Item(getString(R.string.pref_icon_pack_none), icon(R.drawable.ic_apps))
+                    ) + packs.map { AppPickerDialog.Item(it.label, it.icon) }
+                    val current = prefs.iconPackPackage
+                    val checked = packs.indexOfFirst { it.packageName == current } + 1
+                    AppPickerDialog.singleChoice(
+                        requireContext(), getString(R.string.pref_icon_pack), items, checked,
+                    ) { which ->
+                        prefs.iconPackPackage = if (which == 0) "" else packs[which - 1].packageName
+                        repo.syncIconPack()
+                        refreshIconPackSummary()
+                    }
+                }
+            }
         }
     }
 

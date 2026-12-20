@@ -44,6 +44,7 @@ The most likely app is the big glowing button; two runners-up flank it. Everythi
 - ⌨️ **Keyboard always ready — agenda included** — with the keyboard up, the clock line shrinks to make room (setting, on by default), the agenda gives a few lines back to your three apps when the screen is short, and hints and floating slots move up with them. Nothing overlaps, nothing hides behind the keyboard.
 - ✦ **Assistant button** — summons Gemini / Google Assistant from the command bar
 - 🕶️ **Futuristic glass UI** over your wallpaper — accent colors, wallpaper dimming, subtle animations (all optional)
+- 🎨 **Icon packs** — *Settings → Appearance → Icon pack* lists packs installed on the phone (the usual ADW, Nova, and GO theme format). Mapped apps take the pack icon; calendar apps can change with the date; apps the pack does not name keep a system icon, composed with the pack's background, mask, and overlay when it provides them.
 - 🚀 **Starter picks** — on first run, choose your go-to apps (smart guesses pre-checked); they fill the suggestion slots until the launcher has learned your habits, and become a static-favorites mode if you turn predictions off
 - 🕐 **Clock tap** opens the clock app — or any app you choose in settings
 - 🫥 **Hidden apps**, app info / uninstall on long-press, web-search fallback when nothing matches
@@ -103,7 +104,7 @@ Without it, the release build is unsigned. Auto-update relies on Android's same-
 
 | Package | Role |
 |---|---|
-| `apps/` | `AppRepository` — in-memory app catalog, icon cache warm-up, fuzzy search |
+| `apps/` | `AppRepository` — in-memory app catalog, icon cache warm-up, fuzzy search; `IconPacks` applies an installed icon pack |
 | `predict/` | The launcher memory: `UsageDb` (pruned SQLite log), `PredictionEngine` (recency-decayed frequency × time affinity × transitions × context triggers), `ContextSignals` (Bluetooth / headset / charger receivers) |
 | `lock/` | `LockService` — accessibility service for lock-screen & notification-shade global actions |
 | `update/` | `UpdateManager` (GitHub releases check, throttled, Wi-Fi-only download) + `ApkInstaller` (PackageInstaller session with installer-intent fallback) |

@@ -339,6 +339,17 @@ in a later message.
   shows once precise location is granted (location services must be ON too),
   and that `bt:` tokens appear in Insights' "trigger" line on a connect.
 
+- **Icon packs (unreleased, branch `cursor/icon-packs-2496`)**: Settings → Appearance
+  picks an installed ADW/Nova/GO-style pack. `AppFilter` parses `appfilter.xml`
+  (unit-tested). `AppRepository` owns the loaded pack and the icon cache, so every
+  `repo.icon()` caller (trio, drawers, search, slots, pickers) updates together.
+  Unmapped apps keep the system icon, composed with iconback/mask/upon when the
+  pack ships them. Calendar prefixes refresh on `DATE_CHANGED`. The chosen package
+  is backed up. Verified on an API 34 emulator with a local test pack: Settings
+  used the mapped icon, Calendar used the day-20 drawable, other apps used the
+  composed icon, Appearance listed the pack, and choosing System icons restored
+  the stock trio. Not yet tried on the Pixel.
+
 ## Current state (as of v1.33.1)
 
 - **Toolchain**: JDK 25 (Temurin, `C:/dev/tools/jdk-25`, user `JAVA_HOME`) /

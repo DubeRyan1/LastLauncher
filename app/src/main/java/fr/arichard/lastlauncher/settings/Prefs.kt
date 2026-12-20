@@ -58,6 +58,11 @@ class Prefs(context: Context) {
             ?: fr.arichard.lastlauncher.ui.StatusLine.DEFAULT_TOKENS
     val accent: String get() = sp.getString(KEY_ACCENT, "cyan") ?: "cyan"
 
+    /** Installed icon-pack package, or empty for the system icons. */
+    var iconPackPackage: String
+        get() = sp.getString(KEY_ICON_PACK, "") ?: ""
+        set(value) = sp.edit().putString(KEY_ICON_PACK, value).apply()
+
     /** Color resource of the chosen accent. */
     val accentColorRes: Int
         get() = when (accent) {
@@ -472,6 +477,7 @@ class Prefs(context: Context) {
         const val KEY_SHOW_STATUS_LINE = "show_status_line"
         const val KEY_STATUS_TOKENS = "status_tokens"
         const val KEY_ACCENT = "accent"
+        const val KEY_ICON_PACK = "icon_pack"
         const val KEY_DIM = "dim"
         const val KEY_AUTO_UPDATE = "auto_update"
         const val KEY_BETA_UPDATES = "beta_updates"
