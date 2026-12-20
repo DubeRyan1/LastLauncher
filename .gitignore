@@ -4,6 +4,7 @@ local.properties
 .tools/
 release.keystore
 keystore.properties
+tools/test-icon-pack/debug.keystore
 .idea/
 *.iml
 captures/

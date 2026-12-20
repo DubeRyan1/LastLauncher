@@ -141,6 +141,10 @@
 
     <string name="cat_appearance">Apparence</string>
     <string name="pref_accent">Couleur d’accent</string>
+    <string name="pref_icon_pack">Pack d’icônes</string>
+    <string name="pref_icon_pack_none">Icônes système</string>
+    <string name="pref_icon_pack_missing">Pack absent, icônes système utilisées</string>
+    <string name="pref_icon_pack_empty">Aucun pack d’icônes n’est installé</string>
     <string name="pref_dim">Assombrissement du fond d’écran</string>
     <string name="pref_animations">Animations</string>
     <string name="pref_animations_summary">Effets discrets d’apparition et d’appui. Désactivez pour une autonomie maximale.</string>
@@ -201,7 +205,7 @@
     <string name="screen_clock_weather_summary">Appui sur l’horloge, puce météo, horloge vivante</string>
     <string name="screen_suggestions_summary">Prédictions, favoris et boosts, données d’apprentissage</string>
     <string name="screen_gestures_summary">Balayages, gestes dessinés, double appui</string>
-    <string name="screen_appearance_summary">Accent, assombrissement, ligne d’état, animations</string>
+    <string name="screen_appearance_summary">Pack d’icônes, accent, assombrissement, ligne d’état, animations</string>
     <string name="screen_apps_summary">Applications masquées, tiroirs en molette</string>
     <string name="screen_notifications_summary">Bulles de compteur, bandeau de messages</string>
     <string name="screen_updates_summary">Mises à jour automatiques, version</string>

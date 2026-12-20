@@ -141,6 +141,10 @@
 
     <string name="cat_appearance">Appearance</string>
     <string name="pref_accent">Accent color</string>
+    <string name="pref_icon_pack">Icon pack</string>
+    <string name="pref_icon_pack_none">System icons</string>
+    <string name="pref_icon_pack_missing">Pack not installed, using system icons</string>
+    <string name="pref_icon_pack_empty">No icon pack is installed</string>
     <string name="pref_dim">Wallpaper dimming</string>
     <string name="pref_animations">Animations</string>
     <string name="pref_animations_summary">Subtle entrance and press effects. Turn off for maximum battery savings.</string>
@@ -201,7 +205,7 @@
     <string name="screen_clock_weather_summary">Clock tap, weather chip, living clock</string>
     <string name="screen_suggestions_summary">Predictions, go-to and boosted apps, learning data</string>
     <string name="screen_gestures_summary">Swipes, drawn gestures, double-tap lock</string>
-    <string name="screen_appearance_summary">Accent, dimming, status line, animations</string>
+    <string name="screen_appearance_summary">Icon pack, accent, dimming, status line, animations</string>
     <string name="screen_apps_summary">Hidden apps, wheel drawers</string>
     <string name="screen_notifications_summary">Count bubbles, message ticker</string>
     <string name="screen_updates_summary">Automatic updates, version</string>
